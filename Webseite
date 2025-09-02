@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZENITHCORD • Minecraft Server</title>
+  <meta name="description" content="Zenithcord SMP • ATM10 • Minecraft 1.21.1. Tritt der Community bei, spiel mit und hol dir Belohnungen!" />
+  <meta property="og:title" content="ZENITHCORD • Minecraft Server" />
+  <meta property="og:description" content="ATM10 • 1.21.1 • Join: zenithcord-mc.de • Discord: discord.gg/zenithcord" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.jpg" />
+  <meta name="theme-color" content="#5a00ff" />
+  <link rel="icon" href="/favicon.ico" />
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom glow */
+    .glow{ box-shadow:0 0 30px rgba(90,0,255,.25), 0 0 60px rgba(199,43,255,.15) }
+    .gradient{ background: radial-gradient(1200px 600px at 10% 10%, rgba(90,0,255,.20), transparent),
+                             radial-gradient(800px 500px at 90% 20%, rgba(199,43,255,.20), transparent),
+                             linear-gradient(180deg, rgba(10,10,20,.9), rgba(6,6,12,.95)); }
+    .chip{ border:1px solid rgba(255,255,255,.1) }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 bg-slate-950/95 selection:bg-fuchsia-500/30">
+  <!-- Hero -->
+  <header class="relative overflow-hidden gradient">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full blur-3xl opacity-30" style="background: #5a00ff"></div>
+      <div class="absolute -bottom-24 -left-24 h-72 w-72 rounded-full blur-3xl opacity-30" style="background: #c72bff"></div>
+    </div>
+    <div class="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      <nav class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-white/5 ring-1 ring-white/10 flex items-center justify-center">
+            <span class="font-black tracking-wider" style="letter-spacing:.06em">Z</span>
+          </div>
+          <span class="font-extrabold text-lg tracking-wide">ZENITHCORD</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#features" class="px-3 py-2 text-sm font-medium hover:text-fuchsia-300 transition">Features</a>
+          <a href="#rules" class="px-3 py-2 text-sm font-medium hover:text-fuchsia-300 transition">Regeln</a>
+          <a href="#faq" class="px-3 py-2 text-sm font-medium hover:text-fuchsia-300 transition">FAQ</a>
+          <a href="#join" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/10 transition">Beitreten</a>
+        </div>
+      </nav>
+
+      <div class="mt-14 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+            Willkommen auf <span class="text-fuchsia-300">ZENITHCORD SMP</span>
+          </h1>
+          <p class="mt-4 text-slate-300 max-w-xl">
+            Modpack <span class="font-semibold">All The Mods 10</span> • Minecraft <span class="font-semibold">1.21.1</span> •
+            Community‑Server mit Economy, Quests, Events & mehr. Tritt bei und spiel mit!
+          </p>
+
+          <div id="status" class="mt-6 p-4 rounded-2xl bg-white/5 ring-1 ring-white/10 glow">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="text-sm uppercase tracking-widest text-slate-400">Live‑Status</div>
+                <div class="mt-1 flex items-center gap-2">
+                  <div id="dot" class="h-3 w-3 rounded-full bg-yellow-400 animate-pulse"></div>
+                  <span id="statusText" class="font-semibold">Prüfe Server …</span>
+                </div>
+                <div id="details" class="mt-2 text-sm text-slate-400"></div>
+              </div>
+              <img id="favicon" alt="Server Icon" class="h-12 w-12 rounded-lg ring-1 ring-white/10 hidden" />
+            </div>
+          </div>
+
+          <div id="join" class="mt-6 flex flex-wrap gap-3">
+            <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 ring-1 ring-white/10 chip">
+              <span class="text-slate-400 text-sm">IP</span>
+              <code id="serverIp" class="font-mono">zenithcord-mc.de</code>
+              <button id="copyBtn" class="ml-2 text-xs px-2 py-1 rounded-lg bg-fuchsia-600/20 hover:bg-fuchsia-600/30 ring-1 ring-fuchsia-500/40 transition">Kopieren</button>
+            </div>
+            <a href="https://discord.gg/zenithcord" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-indigo-600/70 hover:bg-indigo-600 transition glow">Discord beitreten</a>
+            <a href="https://zenith-minecraft.tebex.io/" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-emerald-600/70 hover:bg-emerald-600 transition">Shop öffnen</a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden ring-1 ring-white/10 glow">
+            <img src="https://images.unsplash.com/photo-1619731621373-3b0b9b9226d0?q=80&w=1600&auto=format&fit=crop" alt="Minecraft Panorama" class="w-full h-72 sm:h-96 object-cover" />
+          </div>
+          <div class="absolute -bottom-5 left-6 right-6 grid sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-center">Lag‑frei</div>
+            <div class="p-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-center">Aktive Community</div>
+            <div class="p-3 rounded-xl bg-white/5 ring-1 ring-white/10 text-center">Events & Giveaways</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section id="features" class="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+    <h2 class="text-2xl sm:text-3xl font-bold">Was dich erwartet</h2>
+    <p class="mt-2 text-slate-400">Ein kurzer Überblick über unsere wichtigsten Features.</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="p-5 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+        <h3 class="font-semibold">ATM10 & Quality‑of‑Life</h3>
+        <p class="mt-2 text-sm text-slate-300">Modded Progression, Tech & Magic – fein abgestimmt für faire Spielbalance.</p>
+      </article>
+      <article class="p-5 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+        <h3 class="font-semibold">Wirtschaft & Shops</h3>
+        <p class="mt-2 text-sm text-slate-300">Ingame‑Economy, sichere Trades, Community‑Shops, Tebex‑Integration.</p>
+      </article>
+      <article class="p-5 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+        <h3 class="font-semibold">Schutz & Fairplay</h3>
+        <p class="mt-2 text-sm text-slate-300">Antigrief, klare Regeln, aktives Team. Kein Pay‑to‑Win.</p>
+      </article>
+      <article class="p-5 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+        <h3 class="font-semibold">Events</h3>
+        <p class="mt-2 text-sm text-slate-300">Bossfights, Bau‑Contests, Community‑Challenges mit Belohnungen.</p>
+      </article>
+      <article class="p-5 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+        <h3 class="font-semibold">Voice & Social</h3>
+        <p class="mt-2 text-sm text-slate-300">Plasmo Voice empfohlen, Discord‑Rollen & Livemeldungen.</p>
+      </article>
+      <article class="p-5 rounded-2xl bg-white/5 ring-1 ring-white/10 hover:bg-white/10 transition">
+        <h3 class="font-semibold">Leistung</h3>
+        <p class="mt-2 text-sm text-slate-300">Starke Hardware, optimierte Konfiguration, regelmäßige Wartungen.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Regeln -->
+  <section id="rules" class="mx-auto max-w-7xl px-6 py-16">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold">Serverregeln</h2>
+        <ol class="list-decimal pl-6 mt-4 space-y-2 text-slate-300">
+          <li>Respektvoller Umgang – kein Hate, keine Beleidigungen.</li>
+          <li>Kein Griefing, Cheating, Duping oder Exploits.</li>
+          <li>Kein Pay‑to‑Win – Fairness für alle.</li>
+          <li>Basen markieren, Claims respektieren.</li>
+          <li>Bei Bugs: <span class="font-semibold">/report</span> oder im Discord melden.</li>
+        </ol>
+        <p class="mt-4 text-sm text-slate-400">Vollständige Regeln im Discord – Verstöße können zum Bann führen.</p>
+      </div>
+      <div class="p-6 rounded-3xl bg-white/5 ring-1 ring-white/10 glow">
+        <h3 class="font-semibold">Quick‑Links</h3>
+        <div class="mt-3 grid sm:grid-cols-2 gap-3">
+          <a class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/10 text-center" href="https://discord.gg/zenithcord" target="_blank">Discord</a>
+          <a class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/10 text-center" href="https://zenith-minecraft.tebex.io/" target="_blank">Shop</a>
+          <a class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/10 text-center" href="#faq">FAQ</a>
+          <a class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 ring-1 ring-white/10 text-center" href="#join">Beitreten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-7xl px-6 py-16">
+    <h2 class="text-2xl sm:text-3xl font-bold">FAQ</h2>
+    <div class="mt-6 space-y-4">
+      <details class="p-4 rounded-xl bg-white/5 ring-1 ring-white/10">
+        <summary class="cursor-pointer font-semibold">Wie trete ich bei?</summary>
+        <p class="mt-2 text-slate-300">Starte Minecraft 1.21.1 mit ATM10 und verbinde dich mit <code class="font-mono">zenithcord-mc.de</code>. Für Voice‑Chat empfehlen wir <strong>Plasmo Voice</strong>.</p>
+      </details>
+      <details class="p-4 rounded-xl bg-white/5 ring-1 ring-white/10">
+        <summary class="cursor-pointer font-semibold">Welche Regeln gelten?</summary>
+        <p class="mt-2 text-slate-300">Sei freundlich, kein Griefing/Cheating, keine Beleidigungen. Vollständige Regeln im Discord.</p>
+      </details>
+      <details class="p-4 rounded-xl bg-white/5 ring-1 ring-white/10">
+        <summary class="cursor-pointer font-semibold">Wie unterstütze ich den Server?</summary>
+        <p class="mt-2 text-slate-300">Über unseren <a href="https://zenith-minecraft.tebex.io/" class="underline" target="_blank">Tebex‑Shop</a> – kein Pay‑to‑Win, nur faire Kosmetik/QoL.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mx-auto max-w-7xl px-6 py-10 border-t border-white/10">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-400">© <span id="year"></span> ZENITHCORD • Nicht offiziell mit Mojang verbunden.</p>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="#rules" class="hover:text-fuchsia-300">Regeln</a>
+        <span class="opacity-50">•</span>
+        <a href="mailto:contact@zenithcord-mc.de" class="hover:text-fuchsia-300">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Config =====
+    const SERVER_HOST = "atm10.zenithcord-mc.de"; // für Live-Status. Falls anders, hier anpassen.
+    const DISPLAY_IP  = "zenithcord-mc.de";       // was der Spieler kopiert
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy IP
+    const ipEl = document.getElementById('serverIp');
+    ipEl.textContent = DISPLAY_IP;
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(DISPLAY_IP); 
+        const btn = document.getElementById('copyBtn');
+        const prev = btn.textContent;
+        btn.textContent = 'Kopiert!';
+        setTimeout(() => btn.textContent = prev, 1200);
+      } catch(e) { alert('Konnte IP nicht kopieren'); }
+    });
+
+    // Live-Status – mcsrvstat.us API
+    async function fetchStatus(){
+      const dot = document.getElementById('dot');
+      const text = document.getElementById('statusText');
+      const details = document.getElementById('details');
+      const icon = document.getElementById('favicon');
+
+      try{
+        const res = await fetch(`https://api.mcsrvstat.us/3/${SERVER_HOST}`);
+        const data = await res.json();
+        if(data && data.online){
+          dot.className = 'h-3 w-3 rounded-full bg-emerald-400';
+          text.textContent = 'Online';
+          const players = data.players?.online ?? 0;
+          const max = data.players?.max ?? '-';
+          const version = (data?.version || data?.software || '').toString();
+          const motd = (data?.motd?.clean || []).join(' ');
+          details.innerHTML = `${players}/${max} Spieler · <span class="text-slate-300">${version}</span>${motd?` · MOTD: <span class="text-slate-300">${motd}</span>`:''}`;
+          if(data.icon){ icon.src = data.icon; icon.classList.remove('hidden'); }
+        } else {
+          dot.className = 'h-3 w-3 rounded-full bg-rose-400';
+          text.textContent = 'Offline';
+          details.textContent = 'Der Server antwortet aktuell nicht.';
+          icon.classList.add('hidden');
+        }
+      }catch(err){
+        dot.className = 'h-3 w-3 rounded-full bg-yellow-400';
+        text.textContent = 'Status unbekannt';
+        details.textContent = 'Konnte API nicht erreichen.';
+        icon.classList.add('hidden');
+      }
+    }
+    fetchStatus();
+    setInterval(fetchStatus, 30000);
+  </script>
+</body>
+</html>
